@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Location de Voitures</title>
+  <meta name="description" content="Location de voitures économiques, SUV et berlines avec livraison aéroport et réservation directe sur WhatsApp." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Bricolage+Grotesque:wght@600;700;800&family=Cormorant+Garamond:wght@600;700&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Cairo:wght@500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0B0D12;
+      --surface: #13161E;
+      --surface-2: #1B1F2B;
+      --header-bg: rgba(11, 13, 18, 0.9);
+      --ink: #F8FAFC;
+      --muted: #9CA3AF;
+      --line: rgba(255, 255, 255, 0.09);
+      --accent: #F59E0B;
+      --accent-2: #D97706;
+      --accent-ink: #0B0D12;
+      --radius-lg: 18px;
+      --radius-md: 11px;
+      --display-font: 'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif;
+      --hero-glow: none;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    html[dir="rtl"] body { font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif; }
+    h1, h2, h3, .font-display {
+      font-family: var(--display-font);
+      letter-spacing: -0.025em;
+      text-wrap: balance;
+    }
+    html[dir="rtl"] h1, html[dir="rtl"] h2, html[dir="rtl"] h3, html[dir="rtl"] .font-display {
+      font-family: 'Cairo', sans-serif;
+      letter-spacing: 0;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; color: inherit; }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .container { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+    .site-header {
+      position: sticky; top: 0; z-index: 50;
+      background: var(--header-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 28px; min-height: 68px;
+    }
+    .brand-mark {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: var(--display-font);
+      font-weight: 800; font-size: 1.08rem;
+      white-space: nowrap; flex-shrink: 0;
+    }
+    .nav-links { display: none; align-items: center; gap: 26px; }
+    .nav-links a {
+      font-size: 0.9rem; font-weight: 600; color: var(--muted);
+      white-space: nowrap; flex-shrink: 0;
+      transition: color 0.18s var(--ease);
+    }
+    .nav-links a:hover { color: var(--ink); }
+    @media (min-width: 880px) { .nav-links { display: flex; } }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 44px; padding: 10px 20px; border-radius: var(--radius-md);
+      font-weight: 700; font-size: 0.9rem; border: 1px solid transparent;
+      cursor: pointer; white-space: nowrap; flex-shrink: 0;
+      transition: transform 0.18s var(--ease), opacity 0.18s var(--ease), border-color 0.18s var(--ease);
+    }
+    .btn-primary { background: var(--accent); color: var(--accent-ink); }
+    .btn-primary:hover { transform: translateY(-2px); opacity: 0.95; }
+    .btn-secondary {
+      background: var(--surface-2); border-color: var(--line); color: var(--ink);
+    }
+    .btn-secondary:hover { border-color: var(--accent); transform: translateY(-2px); }
+
+    .hero {
+      padding: 36px 0 56px;
+      background-image: var(--hero-glow);
+    }
+    .hero-toolbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 28px;
+    }
+    .location-line {
+      font-size: 0.88rem; font-weight: 600; color: var(--muted);
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .lang-bar {
+      display: inline-flex; gap: 4px; padding: 4px;
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md);
+    }
+    .lang-btn {
+      background: transparent; border: none; padding: 5px 11px; min-height: 32px;
+      border-radius: 7px; font-size: 0.78rem; font-weight: 700; color: var(--muted); cursor: pointer;
+    }
+    .lang-btn.active { background: var(--accent); color: var(--accent-ink); }
+
+    .hero-grid {
+      display: grid; grid-template-columns: 1fr; gap: 36px; align-items: stretch;
+    }
+    @media (min-width: 920px) { .hero-grid { grid-template-columns: 1fr 1.05fr; gap: 44px; } }
+    .hero-copy { display: flex; flex-direction: column; justify-content: center; }
+    .hero-kicker { font-size: 0.85rem; font-weight: 700; color: var(--accent); margin-bottom: 10px; }
+    .hero-title {
+      font-size: clamp(2.2rem, 4.1vw, 3.45rem);
+      font-weight: 800; line-height: 1.05;
+      margin-bottom: 16px; max-width: 17ch;
+    }
+    .hero-desc { color: var(--muted); font-size: 1.02rem; max-width: 52ch; margin-bottom: 24px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+    .hero-meta {
+      display: flex; flex-wrap: wrap; gap: 14px; padding-top: 18px;
+      border-top: 1px solid var(--line); font-size: 0.86rem; color: var(--muted);
+    }
+    .hero-meta strong { color: var(--ink); }
+
+    .hero-stage {
+      position: relative; border-radius: var(--radius-lg); overflow: hidden;
+      background: var(--surface); border: 1px solid var(--line);
+      min-height: 350px; display: flex; flex-direction: column; justify-content: flex-end;
+    }
+    .hero-stage img {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.6s var(--ease);
+    }
+    .hero-stage:hover img { transform: scale(1.04); }
+    .hero-scrim {
+      position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(to top, rgba(11,13,18,0.92) 0%, rgba(11,13,18,0.35) 55%, transparent 100%);
+    }
+    .stage-overlay {
+      position: relative; z-index: 2; padding: 24px; color: #FFFFFF;
+      display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px;
+    }
+
+    .kpi-row {
+      margin-top: 32px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px;
+    }
+    @media (min-width: 760px) { .kpi-row { grid-template-columns: repeat(4, 1fr); } }
+    .kpi-card {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: var(--radius-md); padding: 16px 18px;
+    }
+    .kpi-val {
+      font-family: var(--display-font);
+      font-size: 1.65rem; font-weight: 800; color: var(--accent); line-height: 1.1;
+    }
+    .kpi-lbl { font-size: 0.84rem; color: var(--muted); margin-top: 4px; }
+
+    .section { padding: 64px 0; }
+    .section-head {
+      display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+      gap: 16px; margin-bottom: 28px;
+    }
+    .section-title { font-size: clamp(1.65rem, 2.8vw, 2.4rem); font-weight: 800; }
+
+    .filter-tabs {
+      display: flex; flex-wrap: wrap; gap: 6px; padding: 5px;
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md);
+    }
+    .filter-tab {
+      background: transparent; border: none; padding: 7px 14px; min-height: 36px;
+      border-radius: 7px; font-size: 0.84rem; font-weight: 700; color: var(--muted); cursor: pointer;
+    }
+    .filter-tab.active, .filter-tab:hover { background: var(--accent); color: var(--accent-ink); }
+
+    .fleet-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(255px, 1fr)); gap: 22px;
+    }
+    .car-card {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: var(--radius-lg); overflow: hidden;
+      display: flex; flex-direction: column;
+      transition: transform 0.22s var(--ease), border-color 0.22s var(--ease);
+    }
+    .car-card:hover { transform: translateY(-4px); border-color: var(--accent); }
+    .car-card.is-hidden { display: none; }
+    .car-photo { aspect-ratio: 4 / 3; overflow: hidden; background: var(--surface-2); position: relative; }
+    .car-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s var(--ease); }
+    .car-card:hover .car-photo img { transform: scale(1.05); }
+    .car-body { padding: 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .car-meta { font-size: 0.8rem; font-weight: 600; color: var(--muted); display: flex; gap: 8px; flex-wrap: wrap; }
+    .car-meta strong { color: var(--accent); }
+    .car-title { font-size: 1.22rem; font-weight: 800; }
+    .car-foot {
+      margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .car-price { font-size: 1.15rem; font-weight: 800; color: var(--accent); }
+
+    .calc-section { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .calc-grid { display: grid; grid-template-columns: 1fr; gap: 24px; align-items: start; }
+    @media (min-width: 900px) { .calc-grid { grid-template-columns: 1.2fr 0.8fr; } }
+    .panel {
+      background: var(--bg); border: 1px solid var(--line);
+      border-radius: var(--radius-lg); padding: 24px;
+    }
+    .form-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 600px) { .form-grid { grid-template-columns: repeat(2, 1fr); } }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-size: 0.82rem; font-weight: 700; color: var(--muted); }
+    .field input, .field select {
+      min-height: 44px; background: var(--surface); border: 1px solid var(--line);
+      border-radius: var(--radius-md); padding: 10px 14px; color: var(--ink);
+    }
+    .quote-row { display: flex; justify-content: space-between; color: var(--muted); font-size: 0.92rem; padding: 6px 0; }
+    .quote-total {
+      display: flex; justify-content: space-between; align-items: baseline;
+      border-top: 1px solid var(--line); padding-top: 14px; margin: 12px 0 18px;
+      font-weight: 800; font-size: 1.15rem;
+    }
+    .quote-total span:last-child { color: var(--accent); font-size: 1.6rem; }
+    #wa-ready-box {
+      display: none; margin-top: 12px; padding: 12px; border-radius: var(--radius-md);
+      background: rgba(34, 197, 94, 0.12); border: 1px solid rgba(34, 197, 94, 0.3); font-size: 0.85rem;
+    }
+    #wa-ready-box.visible { display: block; }
+    #wa-ready-link { display: inline-block; margin-top: 4px; font-weight: 800; color: #22C55E; text-decoration: underline; }
+
+    .contact-card {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: var(--radius-lg); padding: 28px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;
+    }
+    .site-footer { padding: 26px 0 34px; color: var(--muted); font-size: 0.85rem; }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+
+    .wa-fab {
+      position: fixed; right: 18px; bottom: 18px; z-index: 45;
+      width: 50px; height: 50px; border-radius: 14px;
+      background: #22C55E; color: #FFFFFF;
+      display: inline-flex; align-items: center; justify-content: center;
+      box-shadow: 0 12px 26px rgba(34, 197, 94, 0.35);
+    }
+    html[dir="rtl"] .wa-fab { right: auto; left: 18px; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="#top" class="brand-mark">
+        <span id="brand-mark-wrap" style="display:inline-flex;"></span>
+        <span id="brand-name">Agence Location</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigation">
+        <a href="#fleet" data-i18n="navFleet">Flotte</a>
+        <a href="#booking" data-i18n="navBook">Calculateur</a>
+        <a href="#contact" data-i18n="navContact">Agence & Maps</a>
+      </nav>
+
+      <a href="#booking" class="btn btn-primary" data-i18n="ctaBook">Réserver</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-toolbar">
+          <div class="location-line">
+            <span data-i18n="locPrefix">Agence basée à</span>
+            <strong id="hero-city">Casablanca</strong>
+            <span aria-hidden="true">·</span>
+            <span id="hero-phone">+212 6 00 00 00 00</span>
+          </div>
+          <div class="lang-bar" role="group" aria-label="Langue">
+            <button type="button" class="lang-btn active" data-lang="fr">FR</button>
+            <button type="button" class="lang-btn" data-lang="en">EN</button>
+            <button type="button" class="lang-btn" data-lang="ar">AR</button>
+          </div>
+        </div>
+
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="hero-kicker" data-i18n="heroKicker">Location Courte & Longue Durée</div>
+            <h1 class="hero-title" data-i18n="heroTitle">Louez votre véhicule en 2 minutes</h1>
+            <p class="hero-desc" data-i18n="heroDesc">Véhicules récents, assurance incluse, livraison rapide à l’aéroport ou à votre hôtel, et confirmation immédiate sur WhatsApp sans commission.</p>
+            <div class="hero-actions">
+              <a href="#booking" class="btn btn-primary" data-i18n="heroCta1">Calculer mon tarif</a>
+              <a href="#fleet" class="btn btn-secondary" data-i18n="heroCta2">Voir la flotte</a>
+            </div>
+            <div class="hero-meta">
+              <span><strong data-i18n="hl1">Livraison Aéroport 24/7</strong></span>
+              <span aria-hidden="true">·</span>
+              <span><strong data-i18n="hl2">Kilométrage illimité</strong></span>
+              <span aria-hidden="true">·</span>
+              <span><strong data-i18n="hl3">0% Commission</strong></span>
+            </div>
+          </div>
+
+          <div class="hero-stage">
+            <img id="hero-img" src="fleet/logan.jpg" alt="Véhicule" referrerpolicy="no-referrer" />
+            <div class="hero-scrim"></div>
+            <div class="stage-overlay">
+              <div>
+                <div id="stage-cat" style="font-size:0.82rem;font-weight:700;color:var(--accent);">Berline · Manuelle</div>
+                <h2 id="stage-name" class="font-display" style="font-size:1.6rem;line-height:1.15;">Dacia Logan</h2>
+                <div id="stage-price" class="tabular" style="font-size:1.15rem;font-weight:800;color:var(--accent);">230 MAD / jour</div>
+              </div>
+              <a href="#booking" class="btn btn-primary" data-i18n="heroBookBtn">Réserver</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="kpi-row tabular">
+          <div class="kpi-card">
+            <div class="kpi-val">10</div>
+            <div class="kpi-lbl" data-i18n="kpi1">Modèles disponibles</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val">24/7</div>
+            <div class="kpi-lbl" data-i18n="kpi2">Livraison Aéroport & Ville</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val">100%</div>
+            <div class="kpi-lbl" data-i18n="kpi3">Véhicules récents & assurés</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val">0%</div>
+            <div class="kpi-lbl" data-i18n="kpi4">Frais d’intermédiaire</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="fleet">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="hero-kicker" data-i18n="fleetKicker">Parc Automobile</div>
+            <h2 class="section-title" data-i18n="fleetTitle">Choisissez votre véhicule</h2>
+          </div>
+          <div class="filter-tabs" role="tablist">
+            <button type="button" class="filter-tab active" data-cat="all" data-i18n="catAll">Toutes</button>
+            <button type="button" class="filter-tab" data-cat="Citadine">Citadine</button>
+            <button type="button" class="filter-tab" data-cat="SUV">SUV</button>
+            <button type="button" class="filter-tab" data-cat="Berline">Berline</button>
+          </div>
+        </div>
+
+        <div class="fleet-grid" id="fleet-grid"></div>
+      </div>
+    </section>
+
+    <section class="section calc-section" id="booking">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="hero-kicker" data-i18n="calcKicker">Devis Instantané</div>
+            <h2 class="section-title" data-i18n="calcTitle">Simulez vos dates & confirmez sur WhatsApp</h2>
+          </div>
+        </div>
+
+        <div class="calc-grid">
+          <form class="panel" id="calc-form" novalidate>
+            <div class="form-grid">
+              <div class="field full">
+                <label for="car-select" data-i18n="lblCar">Véhicule</label>
+                <select id="car-select"></select>
+              </div>
+              <div class="field">
+                <label for="date-start" data-i18n="lblStart">Date de départ</label>
+                <input type="date" id="date-start" required />
+              </div>
+              <div class="field">
+                <label for="date-end" data-i18n="lblEnd">Date de retour</label>
+                <input type="date" id="date-end" required />
+              </div>
+              <div class="field full">
+                <label for="pickup-place" data-i18n="lblPlace">Lieu de livraison</label>
+                <select id="pickup-place">
+                  <option value="Aéroport / Terminal">Aéroport / Terminal</option>
+                  <option id="opt-agency" value="Agence Casablanca">Agence (Casablanca)</option>
+                  <option value="Livraison Hôtel / Domicile">Hôtel / Domicile</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="cust-name" data-i18n="lblName">Nom complet *</label>
+                <input type="text" id="cust-name" placeholder="Ex: Yassine El Amrani" required />
+              </div>
+              <div class="field">
+                <label for="cust-phone" data-i18n="lblPhone">WhatsApp / Téléphone *</label>
+                <input type="tel" id="cust-phone" placeholder="+212 6..." required />
+              </div>
+            </div>
+          </form>
+
+          <aside class="panel">
+            <h3 class="font-display" style="font-size:1.3rem;margin-bottom:14px;" data-i18n="sumHeading">Récapitulatif</h3>
+            <div class="quote-row tabular"><span data-i18n="sumCar">Véhicule</span><strong id="sum-car-name">-</strong></div>
+            <div class="quote-row tabular"><span data-i18n="sumRate">Tarif / jour</span><strong id="sum-rate">-</strong></div>
+            <div class="quote-row tabular"><span data-i18n="sumDays">Durée</span><strong id="sum-days">3 jours</strong></div>
+            <div class="quote-row tabular"><span data-i18n="sumPlace">Livraison</span><strong id="sum-place">Aéroport / Terminal</strong></div>
+            <div class="quote-total tabular">
+              <span data-i18n="sumTotal">Total estimé</span>
+              <span id="sum-total">0 MAD</span>
+            </div>
+            <p id="form-err" style="display:none;color:#EF4444;font-size:0.84rem;font-weight:600;margin-bottom:10px;" data-i18n="errMsg">Merci d'indiquer votre nom et numéro WhatsApp.</p>
+            <button type="button" id="wa-submit" class="btn btn-primary" style="width:100%;" data-i18n="waBtn">Confirmer sur WhatsApp</button>
+            <div id="wa-ready-box">
+              <div data-i18n="waReadyText">Message prêt ! Cliquez pour ouvrir WhatsApp :</div>
+              <a id="wa-ready-link" href="#" target="_blank" rel="noopener noreferrer">Ouvrir WhatsApp →</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-card">
+          <div>
+            <div class="hero-kicker" id="contact-city">Casablanca</div>
+            <h2 class="font-display" id="contact-name" style="font-size:1.65rem;margin-bottom:6px;">Agence</h2>
+            <p id="contact-meta" style="color:var(--muted);font-size:0.94rem;">Casablanca</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <a id="wa-direct-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary">WhatsApp Direct</a>
+            <a id="ig-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="display:none;">Instagram ↗</a>
+            <a id="maps-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Google Maps ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© <span id="yr"></span> <span id="footer-brand">Agence Location</span></span>
+      <span id="footer-phone"></span>
+    </div>
+  </footer>
+
+  <a id="wa-fab" href="#" target="_blank" rel="noopener noreferrer" class="wa-fab" aria-label="WhatsApp">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.66 15l-1.15 4.2 4.3-1.12A10 10 0 1 0 12 2zm5.5 14.1c-.23.65-1.34 1.24-1.85 1.31-.49.07-1.11.1-1.79-.12-.41-.13-.95-.31-1.63-.6-2.87-1.24-4.74-4.14-4.88-4.33-.14-.19-1.16-1.55-1.16-2.95 0-1.4.73-2.09 1-2.37.26-.28.57-.35.76-.35h.55c.18 0 .42-.07.66.5.24.58.82 2 .89 2.15.07.15.12.33.02.52-.1.19-.15.3-.3.47-.14.17-.3.38-.43.51-.14.14-.29.3-.12.58.16.29.74 1.22 1.59 1.98 1.09.97 2.01 1.28 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.64-.14.26.1 1.66.78 1.94.92.28.14.47.21.54.33.07.12.07.69-.16 1.34z"/></svg>
+  </a>
+
+  <script>
+    const AGENCIES = [{"name":"Oyama car","slug":"oyama-car","city":"Marrakech","address":"Marrakech, Maroc","phone":"+212 6 73 72 46 46","wa":"212673724646","mapsUrl":"https://www.google.com/maps/search/Oyama%20car%20Marrakech","igHandle":"","igUrl":"","primary":"#F59E0B","secondary":"#0F172A","themeMode":"dark","style":"editorial-dark","notes":"4.9★ (1,076 avis Google)","initials":"OC","logoFile":""},{"name":"Medloc Car Rental 4x4","slug":"medloc-car-rental-4x4","city":"Marrakech","address":"Marrakech, Maroc","phone":"+212 6 61 34 30 30","wa":"212661343030","mapsUrl":"https://www.google.com/maps/search/Medloc%20Car%20Rental%204x4%20Marrakech","igHandle":"","igUrl":"","primary":"#D97706","secondary":"#111827","themeMode":"dark","style":"athletic-bold","notes":"5.0★ (3,088 avis Google)","initials":"MC","logoFile":""},{"name":"Auto Book Car Rental Marrakech","slug":"auto-book-car-rental-marrakech","city":"Marrakech","address":"Marrakech, Maroc","phone":"+212 6 62 26 26 74","wa":"212662262674","mapsUrl":"https://www.google.com/maps/search/Auto%20Book%20Car%20Rental%20Marrakech%20Marrakech","igHandle":"","igUrl":"","primary":"#10B981","secondary":"#064E3B","themeMode":"dark","style":"athletic-bold","notes":"5.0★ (447 avis Google)","initials":"AB","logoFile":""},{"name":"Jacaranda Car rental","slug":"jacaranda-car-rental","city":"Marrakech","address":"Marrakech, Maroc","phone":"+212 6 62 15 10 10","wa":"212662151010","mapsUrl":"https://www.google.com/maps/search/Jacaranda%20Car%20rental%20Marrakech","igHandle":"","igUrl":"","primary":"#C2410C","secondary":"#7C2D12","themeMode":"light","style":"luxury-serif","notes":"4.9★ (1,027 avis Google)","initials":"JC","logoFile":""},{"name":"Genau Rent Car Rabat","slug":"genau-rent-car-rabat","city":"Rabat","address":"Rabat, Maroc","phone":"+212 6 63 27 86 33","wa":"212663278633","mapsUrl":"https://www.google.com/maps/search/Genau%20Rent%20Car%20Rabat%20Rabat","igHandle":"","igUrl":"","primary":"#E11D48","secondary":"#881337","themeMode":"dark","style":"athletic-bold","notes":"5.0★ (459 avis Google)","initials":"GR","logoFile":""},{"name":"Mounted Car","slug":"mounted-car","city":"Rabat","address":"Rabat, Maroc","phone":"+212 7 03 43 46 66","wa":"212703434666","mapsUrl":"https://www.google.com/maps/search/Mounted%20Car%20Rabat","igHandle":"","igUrl":"","primary":"#2563EB","secondary":"#1E3A8A","themeMode":"light","style":"daylight-clean","notes":"4.8★ (262 avis Google)","initials":"MC","logoFile":""},{"name":"Bandy's Cars","slug":"bandy-s-cars","city":"Rabat","address":"Rabat, Maroc","phone":"+212 6 62 66 17 13","wa":"212662661713","mapsUrl":"https://www.google.com/maps/search/Bandy's%20Cars%20Rabat","igHandle":"","igUrl":"","primary":"#D97706","secondary":"#451A03","themeMode":"dark","style":"luxury-serif","notes":"4.9★ (270 avis Google)","initials":"BS","logoFile":""},{"name":"Ibram Car","slug":"ibram-car","city":"Rabat","address":"Rabat, Maroc","phone":"+212 6 60 59 54 56","wa":"212660595456","mapsUrl":"https://www.google.com/maps/search/Ibram%20Car%20Rabat","igHandle":"","igUrl":"","primary":"#06B6D4","secondary":"#164E63","themeMode":"dark","style":"editorial-dark","notes":"5.0★ (164 avis Google)","initials":"IC","logoFile":""},{"name":"Sincérité Car","slug":"sincerite-car","city":"Fès","address":"Fès, Maroc","phone":"+212 6 63 06 28 08","wa":"212663062808","mapsUrl":"https://www.google.com/maps/search/Sinc%C3%A9rit%C3%A9%20Car%20F%C3%A8s","igHandle":"","igUrl":"","primary":"#7C3AED","secondary":"#4C1D95","themeMode":"light","style":"daylight-clean","notes":"5.0★ (677 avis Google)","initials":"SR","logoFile":""},{"name":"Kadri car","slug":"kadri-car","city":"Fès","address":"Fès, Maroc","phone":"+212 6 98 98 75 86","wa":"212698987586","mapsUrl":"https://www.google.com/maps/search/Kadri%20car%20F%C3%A8s","igHandle":"","igUrl":"","primary":"#EA580C","secondary":"#18181B","themeMode":"dark","style":"athletic-bold","notes":"4.9★ (300 avis Google)","initials":"KC","logoFile":""},{"name":"Costa car","slug":"costa-car","city":"Fès","address":"Fès, Maroc","phone":"+212 6 73 92 14 21","wa":"212673921421","mapsUrl":"https://www.google.com/maps/search/Costa%20car%20F%C3%A8s","igHandle":"","igUrl":"","primary":"#0D9488","secondary":"#134E4A","themeMode":"light","style":"luxury-serif","notes":"4.9★ (323 avis Google)","initials":"CC","logoFile":""},{"name":"Armoki Car","slug":"armoki-car","city":"Fès","address":"Fès, Maroc","phone":"+212 7 08 12 11 23","wa":"212708121123","mapsUrl":"https://www.google.com/maps/search/Armoki%20Car%20F%C3%A8s","igHandle":"","igUrl":"","primary":"#CA8A04","secondary":"#111827","themeMode":"dark","style":"editorial-dark","notes":"5.0★ (254 avis Google)","initials":"AC","logoFile":""},{"name":"Montreal Rent Car Tanger","slug":"montreal-rent-car-tanger","city":"Tanger","address":"Tanger, Maroc","phone":"+212 6 76 88 13 32","wa":"212676881332","mapsUrl":"https://www.google.com/maps/search/Montreal%20Rent%20Car%20Tanger%20Tanger","igHandle":"","igUrl":"","primary":"#F59E0B","secondary":"#0F172A","themeMode":"dark","style":"editorial-dark","notes":"4.8★ (952 avis Google)","initials":"MR","logoFile":""},{"name":"Gelossima Rent","slug":"gelossima-rent","city":"Tanger","address":"Tanger, Maroc","phone":"+212 6 63 16 17 63","wa":"212663161763","mapsUrl":"https://www.google.com/maps/search/Gelossima%20Rent%20Tanger","igHandle":"","igUrl":"","primary":"#0284C7","secondary":"#0C4A6E","themeMode":"light","style":"daylight-clean","notes":"4.9★ (452 avis Google)","initials":"GR","logoFile":""},{"name":"Reda Vip Coches","slug":"reda-vip-coches","city":"Tanger","address":"Tanger, Maroc","phone":"+212 6 61 70 97 13","wa":"212661709713","mapsUrl":"https://www.google.com/maps/search/Reda%20Vip%20Coches%20Tanger","igHandle":"","igUrl":"","primary":"#CA8A04","secondary":"#09090B","themeMode":"dark","style":"luxury-serif","notes":"4.9★ (857 avis Google)","initials":"RV","logoFile":""},{"name":"Maifa car","slug":"maifa-car","city":"Tanger","address":"Tanger, Maroc","phone":"+212 6 61 16 97 86","wa":"212661169786","mapsUrl":"https://www.google.com/maps/search/Maifa%20car%20Tanger","igHandle":"","igUrl":"","primary":"#C2410C","secondary":"#7C2D12","themeMode":"light","style":"luxury-serif","notes":"5.0★ (405 avis Google)","initials":"MC","logoFile":""},{"name":"LMN Car","slug":"lmn-car","city":"Tanger","address":"Tanger, Maroc","phone":"+212 6 61 15 82 39","wa":"212661158239","mapsUrl":"https://www.google.com/maps/search/LMN%20Car%20Tanger","igHandle":"","igUrl":"","primary":"#E11D48","secondary":"#881337","themeMode":"dark","style":"athletic-bold","notes":"4.9★ (922 avis Google)","initials":"LC","logoFile":""},{"name":"Aldo cars","slug":"aldo-cars","city":"Agadir","address":"Agadir, Maroc","phone":"+212 7 72 72 20 22","wa":"212772722022","mapsUrl":"https://www.google.com/maps/search/Aldo%20cars%20Agadir","igHandle":"","igUrl":"","primary":"#2563EB","secondary":"#1E3A8A","themeMode":"light","style":"daylight-clean","notes":"5.0★ (1,005 avis Google)","initials":"AC","logoFile":""},{"name":"Auto 22","slug":"auto-22","city":"Agadir","address":"Agadir, Maroc","phone":"+212 6 60 49 97 14","wa":"212660499714","mapsUrl":"https://www.google.com/maps/search/Auto%2022%20Agadir","igHandle":"","igUrl":"","primary":"#D97706","secondary":"#451A03","themeMode":"dark","style":"luxury-serif","notes":"4.9★ (441 avis Google)","initials":"A2","logoFile":""},{"name":"Agadrive","slug":"agadrive","city":"Agadir","address":"Agadir, Maroc","phone":"+212 7 72 72 20 02","wa":"212772722002","mapsUrl":"https://www.google.com/maps/search/Agadrive%20Agadir","igHandle":"","igUrl":"","primary":"#06B6D4","secondary":"#164E63","themeMode":"dark","style":"editorial-dark","notes":"5.0★ (724 avis Google)","initials":"AG","logoFile":""},{"name":"Drive Plus","slug":"drive-plus","city":"Agadir","address":"Agadir, Maroc","phone":"+212 6 25 43 29 29","wa":"212625432929","mapsUrl":"https://www.google.com/maps/search/Drive%20Plus%20Agadir","igHandle":"","igUrl":"","primary":"#7C3AED","secondary":"#4C1D95","themeMode":"light","style":"daylight-clean","notes":"5.0★ (748 avis Google)","initials":"DP","logoFile":""},{"name":"HM Rental","slug":"hm-rental","city":"Agadir","address":"Agadir, Maroc","phone":"+212 6 61 28 33 87","wa":"212661283387","mapsUrl":"https://www.google.com/maps/search/HM%20Rental%20Agadir","igHandle":"","igUrl":"","primary":"#EA580C","secondary":"#18181B","themeMode":"dark","style":"athletic-bold","notes":"5.0★ (312 avis Google)","initials":"HR","logoFile":""},{"name":"Yahimdi Car Luxury","slug":"yahimdi-car-luxury","city":"Meknès","address":"Meknès, Maroc","phone":"+212 6 67 40 04 86","wa":"212667400486","mapsUrl":"https://www.google.com/maps/search/Yahimdi%20Car%20Luxury%20Mekn%C3%A8s","igHandle":"","igUrl":"","primary":"#D4AF37","secondary":"#111111","themeMode":"dark","style":"luxury-serif","notes":"4.9★ (1,643 avis Google)","initials":"YC","logoFile":""},{"name":"Volubilis car","slug":"volubilis-car","city":"Meknès","address":"Meknès, Maroc","phone":"+212 6 61 87 60 74","wa":"212661876074","mapsUrl":"https://www.google.com/maps/search/Volubilis%20car%20Mekn%C3%A8s","igHandle":"","igUrl":"","primary":"#CA8A04","secondary":"#111827","themeMode":"dark","style":"editorial-dark","notes":"4.9★ (241 avis Google)","initials":"VC","logoFile":""},{"name":"Marjan car","slug":"marjan-car","city":"Meknès","address":"Meknès, Maroc","phone":"+212 6 75 10 67 27","wa":"212675106727","mapsUrl":"https://www.google.com/maps/search/Marjan%20car%20Mekn%C3%A8s","igHandle":"","igUrl":"","primary":"#F59E0B","secondary":"#0F172A","themeMode":"dark","style":"editorial-dark","notes":"4.8★ (74 avis Google)","initials":"MC","logoFile":""},{"name":"Ouarssani car","slug":"ouarssani-car","city":"Meknès","address":"Meknès, Maroc","phone":"+212 6 61 23 40 06","wa":"212661234006","mapsUrl":"https://www.google.com/maps/search/Ouarssani%20car%20Mekn%C3%A8s","igHandle":"","igUrl":"","primary":"#0284C7","secondary":"#0C4A6E","themeMode":"light","style":"daylight-clean","notes":"5.0★ (114 avis Google)","initials":"OC","logoFile":""},{"name":"Karimi car","slug":"karimi-car","city":"Meknès","address":"Meknès, Maroc","phone":"+212 6 79 46 75 95","wa":"212679467595","mapsUrl":"https://www.google.com/maps/search/Karimi%20car%20Mekn%C3%A8s","igHandle":"","igUrl":"","primary":"#10B981","secondary":"#064E3B","themeMode":"dark","style":"athletic-bold","notes":"5.0★ (94 avis Google)","initials":"KC","logoFile":""},{"name":"Dinsky Car","slug":"dinsky-car","city":"Oujda","address":"Oujda, Maroc","phone":"+212 6 61 36 46 50","wa":"212661364650","mapsUrl":"https://www.google.com/maps/search/Dinsky%20Car%20Oujda","igHandle":"","igUrl":"","primary":"#C2410C","secondary":"#7C2D12","themeMode":"light","style":"luxury-serif","notes":"4.8★ (279 avis Google)","initials":"DC","logoFile":""},{"name":"Nassim Car","slug":"nassim-car","city":"Oujda","address":"Oujda, Maroc","phone":"+212 6 72 96 13 03","wa":"212672961303","mapsUrl":"https://www.google.com/maps/search/Nassim%20Car%20Oujda","igHandle":"","igUrl":"","primary":"#E11D48","secondary":"#881337","themeMode":"dark","style":"athletic-bold","notes":"5.0★ (114 avis Google)","initials":"NC","logoFile":""},{"name":"Nassamat Car","slug":"nassamat-car","city":"Oujda","address":"Oujda, Maroc","phone":"+212 6 76 60 70 96","wa":"212676607096","mapsUrl":"https://www.google.com/maps/search/Nassamat%20Car%20Oujda","igHandle":"","igUrl":"","primary":"#2563EB","secondary":"#1E3A8A","themeMode":"light","style":"daylight-clean","notes":"5.0★ (33 avis Google)","initials":"NC","logoFile":""},{"name":"Al_ahbab Car","slug":"al-ahbab-car","city":"Tétouan","address":"Tétouan, Maroc","phone":"+212 6 78 84 83 53","wa":"212678848353","mapsUrl":"https://www.google.com/maps/search/Al_ahbab%20Car%20T%C3%A9touan","igHandle":"","igUrl":"","primary":"#D97706","secondary":"#451A03","themeMode":"dark","style":"luxury-serif","notes":"5.0★ (445 avis Google)","initials":"AA","logoFile":""},{"name":"Khoyi car","slug":"khoyi-car","city":"Tétouan","address":"Tétouan, Maroc","phone":"+212 6 64 19 77 47","wa":"212664197747","mapsUrl":"https://www.google.com/maps/search/Khoyi%20car%20T%C3%A9touan","igHandle":"","igUrl":"","primary":"#06B6D4","secondary":"#164E63","themeMode":"dark","style":"editorial-dark","notes":"5.0★ (321 avis Google)","initials":"KC","logoFile":""},{"name":"Khoja Car","slug":"khoja-car","city":"Tétouan","address":"Tétouan, Maroc","phone":"+212 6 61 48 73 47","wa":"212661487347","mapsUrl":"https://www.google.com/maps/search/Khoja%20Car%20T%C3%A9touan","igHandle":"","igUrl":"","primary":"#7C3AED","secondary":"#4C1D95","themeMode":"light","style":"daylight-clean","notes":"5.0★ (271 avis Google)","initials":"KC","logoFile":""},{"name":"500 Cars Rental","slug":"500-cars-rental","city":"Tétouan","address":"Tétouan, Maroc","phone":"+212 6 61 54 60 04","wa":"212661546004","mapsUrl":"https://www.google.com/maps/search/500%20Cars%20Rental%20T%C3%A9touan","igHandle":"","igUrl":"","primary":"#EA580C","secondary":"#18181B","themeMode":"dark","style":"athletic-bold","notes":"5.0★ (438 avis Google)","initials":"5C","logoFile":""},{"name":"SF Rental Cars","slug":"sf-rental-cars","city":"Tétouan","address":"Tétouan, Maroc","phone":"+212 6 61 25 73 56","wa":"212661257356","mapsUrl":"https://www.google.com/maps/search/SF%20Rental%20Cars%20T%C3%A9touan","igHandle":"","igUrl":"","primary":"#0D9488","secondary":"#134E4A","themeMode":"light","style":"luxury-serif","notes":"5.0★ (260 avis Google)","initials":"SR","logoFile":""},{"name":"Sbiyaa car","slug":"sbiyaa-car","city":"Kénitra","address":"Kénitra, Maroc","phone":"+212 6 45 21 31 91","wa":"212645213191","mapsUrl":"https://www.google.com/maps/search/Sbiyaa%20car%20K%C3%A9nitra","igHandle":"","igUrl":"","primary":"#CA8A04","secondary":"#111827","themeMode":"dark","style":"editorial-dark","notes":"4.8★ (211 avis Google)","initials":"SC","logoFile":""},{"name":"Keni Car Rent","slug":"keni-car-rent","city":"Kénitra","address":"Kénitra, Maroc","phone":"+212 6 64 22 90 20","wa":"212664229020","mapsUrl":"https://www.google.com/maps/search/Keni%20Car%20Rent%20K%C3%A9nitra","igHandle":"","igUrl":"","primary":"#F59E0B","secondary":"#0F172A","themeMode":"dark","style":"editorial-dark","notes":"4.7★ (86 avis Google)","initials":"KC","logoFile":""},{"name":"Golden Mehdi Car","slug":"golden-mehdi-car","city":"Kénitra","address":"Kénitra, Maroc","phone":"+212 6 61 81 11 35","wa":"212661811135","mapsUrl":"https://www.google.com/maps/search/Golden%20Mehdi%20Car%20K%C3%A9nitra","igHandle":"","igUrl":"","primary":"#CA8A04","secondary":"#111827","themeMode":"dark","style":"luxury-serif","notes":"4.8★ (70 avis Google)","initials":"GM","logoFile":""},{"name":"Alaa-Eddine Car","slug":"alaa-eddine-car","city":"Kénitra","address":"Kénitra, Maroc","phone":"+212 6 01 26 53 67","wa":"212601265367","mapsUrl":"https://www.google.com/maps/search/Alaa-Eddine%20Car%20K%C3%A9nitra","igHandle":"","igUrl":"","primary":"#10B981","secondary":"#064E3B","themeMode":"dark","style":"athletic-bold","notes":"4.9★ (62 avis Google)","initials":"AE","logoFile":""},{"name":"Yaca Location de voitures","slug":"yaca-location-de-voitures","city":"Kénitra","address":"Kénitra, Maroc","phone":"+212 5 37 37 15 63","wa":"212537371563","mapsUrl":"https://www.google.com/maps/search/Yaca%20Location%20de%20voitures%20K%C3%A9nitra","igHandle":"","igUrl":"","primary":"#C2410C","secondary":"#7C2D12","themeMode":"light","style":"luxury-serif","notes":"4.5★ (331 avis Google) · Fixe 05 37 — vérifier mobile WhatsApp","initials":"YL","logoFile":""},{"name":"Mabrouka Car","slug":"mabrouka-car","city":"El Jadida","address":"El Jadida, Maroc","phone":"+212 6 61 04 20 01","wa":"212661042001","mapsUrl":"https://www.google.com/maps/search/Mabrouka%20Car%20El%20Jadida","igHandle":"","igUrl":"","primary":"#E11D48","secondary":"#881337","themeMode":"dark","style":"athletic-bold","notes":"4.9★ (201 avis Google)","initials":"MC","logoFile":""},{"name":"CD Car Hire El Jadida","slug":"cd-car-hire-el-jadida","city":"El Jadida","address":"El Jadida, Maroc","phone":"+212 6 60 30 30 34","wa":"212660303034","mapsUrl":"https://www.google.com/maps/search/CD%20Car%20Hire%20El%20Jadida%20El%20Jadida","igHandle":"","igUrl":"","primary":"#2563EB","secondary":"#1E3A8A","themeMode":"light","style":"daylight-clean","notes":"4.9★ (93 avis Google)","initials":"CC","logoFile":""},{"name":"Sudbury Car","slug":"sudbury-car","city":"El Jadida","address":"El Jadida, Maroc","phone":"+212 6 33 30 83 33","wa":"212633308333","mapsUrl":"https://www.google.com/maps/search/Sudbury%20Car%20El%20Jadida","igHandle":"","igUrl":"","primary":"#D97706","secondary":"#451A03","themeMode":"dark","style":"luxury-serif","notes":"5.0★ (91 avis Google)","initials":"SC","logoFile":""},{"name":"Adilka Car","slug":"adilka-car","city":"El Jadida","address":"El Jadida, Maroc","phone":"+212 6 61 09 18 45","wa":"212661091845","mapsUrl":"https://www.google.com/maps/search/Adilka%20Car%20El%20Jadida","igHandle":"","igUrl":"","primary":"#06B6D4","secondary":"#164E63","themeMode":"dark","style":"editorial-dark","notes":"4.8★ (53 avis Google)","initials":"AC","logoFile":""},{"name":"Hanicar","slug":"hanicar","city":"El Jadida","address":"El Jadida, Maroc","phone":"+212 6 61 06 17 72","wa":"212661061772","mapsUrl":"https://www.google.com/maps/search/Hanicar%20El%20Jadida","igHandle":"","igUrl":"","primary":"#7C3AED","secondary":"#4C1D95","themeMode":"light","style":"daylight-clean","notes":"4.6★ (64 avis Google)","initials":"HA","logoFile":""}];
+    const FLEET = [{"id":"logan","name":"Dacia Logan","category":"Berline","transmission":"Manuelle","fuel":"Diesel","seats":5,"pricePerDay":230,"img":"fleet/logan.jpg"},{"id":"sandero","name":"Dacia Sandero Stepway","category":"Citadine","transmission":"Manuelle","fuel":"Diesel","seats":5,"pricePerDay":250,"img":"fleet/sandero.jpg"},{"id":"citroen-c3","name":"Citroën C3","category":"Citadine","transmission":"Manuelle","fuel":"Diesel","seats":5,"pricePerDay":270,"img":"fleet/citroen_c3.jpg"},{"id":"clio5","name":"Renault Clio 5","category":"Citadine","transmission":"Manuelle","fuel":"Diesel","seats":5,"pricePerDay":280,"img":"fleet/clio5.jpg"},{"id":"peugeot-208","name":"Peugeot 208 GT","category":"Citadine","transmission":"Automatique","fuel":"Essence","seats":5,"pricePerDay":300,"img":"fleet/peugeot208.jpg"},{"id":"fiat-500","name":"Fiat 500","category":"Citadine","transmission":"Automatique","fuel":"Essence","seats":4,"pricePerDay":300,"img":"fleet/fiat500.jpg"},{"id":"duster","name":"Dacia Duster 4x2","category":"SUV","transmission":"Manuelle","fuel":"Diesel","seats":5,"pricePerDay":350,"img":"fleet/duster.jpg"},{"id":"troc","name":"Volkswagen T-Roc","category":"SUV","transmission":"Automatique","fuel":"Diesel","seats":5,"pricePerDay":450,"img":"fleet/troc.jpg"},{"id":"tucson","name":"Hyundai Tucson","category":"SUV","transmission":"Automatique","fuel":"Diesel","seats":5,"pricePerDay":550,"img":"fleet/tucson.jpg"},{"id":"golf8","name":"Volkswagen Golf 8","category":"Berline","transmission":"Automatique","fuel":"Diesel","seats":5,"pricePerDay":550,"img":"fleet/golf8.jpg"}];
+
+    function accessibleInk(hex) {
+      const c = String(hex || '#F59E0B').replace('#', '');
+      const full = c.length === 3 ? c.split('').map((x) => x + x).join('') : c.padEnd(6, '0');
+      const n = parseInt(full, 16);
+      const r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+      const toLin = (v) => { const s = v / 255; return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4); };
+      const lum = 0.2126 * toLin(r) + 0.7152 * toLin(g) + 0.0722 * toLin(b);
+      return lum > 0.36 ? '#0B0D12' : '#FFFFFF';
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const wantedSlug = params.get('c') || window.location.hash.replace(/^#/, '') || AGENCIES[0].slug;
+    const ACTIVE = AGENCIES.find((x) => x.slug === wantedSlug) || AGENCIES[0];
+
+    const isLight = ACTIVE.themeMode === 'light';
+    const rootStyle = document.documentElement.style;
+    rootStyle.setProperty('--bg', isLight ? '#F8FAFC' : '#0B0D12');
+    rootStyle.setProperty('--surface', isLight ? '#FFFFFF' : '#13161E');
+    rootStyle.setProperty('--surface-2', isLight ? '#F1F5F9' : '#1B1F2B');
+    rootStyle.setProperty('--header-bg', isLight ? 'rgba(248, 250, 252, 0.9)' : 'rgba(11, 13, 18, 0.9)');
+    rootStyle.setProperty('--ink', isLight ? '#0F172A' : '#F8FAFC');
+    rootStyle.setProperty('--muted', isLight ? '#475569' : '#9CA3AF');
+    rootStyle.setProperty('--line', isLight ? 'rgba(15, 23, 42, 0.09)' : 'rgba(255, 255, 255, 0.09)');
+    rootStyle.setProperty('--accent', ACTIVE.primary);
+    rootStyle.setProperty('--accent-2', ACTIVE.secondary);
+    rootStyle.setProperty('--accent-ink', accessibleInk(ACTIVE.primary));
+
+    if (ACTIVE.style === 'luxury-serif') {
+      rootStyle.setProperty('--display-font', "'Cormorant Garamond', Georgia, serif");
+      rootStyle.setProperty('--radius-lg', '20px');
+      rootStyle.setProperty('--radius-md', '10px');
+      rootStyle.setProperty('--hero-glow', `radial-gradient(50% 45% at 85% 15%, ${ACTIVE.primary}22, transparent 70%)`);
+    } else if (ACTIVE.style === 'athletic-bold') {
+      rootStyle.setProperty('--display-font', "'Barlow Condensed', 'Plus Jakarta Sans', sans-serif");
+      rootStyle.setProperty('--radius-lg', '10px');
+      rootStyle.setProperty('--radius-md', '6px');
+      rootStyle.setProperty('--hero-glow', `radial-gradient(55% 40% at 75% 20%, ${ACTIVE.primary}26, transparent 65%)`);
+    } else if (ACTIVE.style === 'daylight-clean') {
+      rootStyle.setProperty('--display-font', "'Outfit', 'Plus Jakarta Sans', sans-serif");
+      rootStyle.setProperty('--radius-lg', '22px');
+      rootStyle.setProperty('--radius-md', '12px');
+      rootStyle.setProperty('--hero-glow', `radial-gradient(60% 50% at 15% 20%, ${ACTIVE.primary}18, transparent 70%)`);
+    } else {
+      rootStyle.setProperty('--display-font', "'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif");
+      rootStyle.setProperty('--radius-lg', '18px');
+      rootStyle.setProperty('--radius-md', '11px');
+      rootStyle.setProperty('--hero-glow', `radial-gradient(52% 45% at 80% 18%, ${ACTIVE.primary}20, transparent 70%)`);
+    }
+
+    document.title = ACTIVE.name + ' — Location de Voitures à ' + ACTIVE.city;
+    document.getElementById('brand-name').textContent = ACTIVE.name;
+    document.getElementById('hero-city').textContent = ACTIVE.city;
+    document.getElementById('hero-phone').textContent = ACTIVE.phone;
+    document.getElementById('contact-city').textContent = ACTIVE.city;
+    document.getElementById('contact-name').textContent = ACTIVE.name;
+    document.getElementById('contact-meta').textContent = ACTIVE.address + ' · ' + ACTIVE.phone;
+    document.getElementById('footer-brand').textContent = ACTIVE.name + ' — ' + ACTIVE.city;
+    document.getElementById('footer-phone').textContent = ACTIVE.phone;
+    const optAg = document.getElementById('opt-agency');
+    optAg.value = 'Agence ' + ACTIVE.city;
+    optAg.textContent = 'Agence (' + ACTIVE.city + ')';
+
+    const heroCar = FLEET[0];
+    if (heroCar) {
+      document.getElementById('hero-img').src = heroCar.img;
+      document.getElementById('hero-img').alt = heroCar.name;
+      document.getElementById('stage-cat').textContent = heroCar.category + ' · ' + heroCar.transmission;
+      document.getElementById('stage-name').textContent = heroCar.name;
+      document.getElementById('stage-price').textContent = heroCar.pricePerDay + ' MAD / jour';
+    }
+
+    const markWrap = document.getElementById('brand-mark-wrap');
+    if (ACTIVE.logoFile) {
+      markWrap.innerHTML = `<img src="${ACTIVE.logoFile}" alt="${ACTIVE.name}" referrerpolicy="no-referrer" style="width:36px;height:36px;object-fit:cover;border-radius:9px;border:1px solid var(--line);flex-shrink:0;" />`;
+    } else {
+      markWrap.innerHTML = `<svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true" style="flex-shrink:0;"><rect width="36" height="36" rx="9" fill="${ACTIVE.secondary}"/><rect x="2.5" y="2.5" width="31" height="31" rx="7" stroke="${ACTIVE.primary}" stroke-width="1.8"/><text x="18" y="22.5" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="13" fill="${ACTIVE.primary}">${ACTIVE.initials}</text></svg>`;
+    }
+
+    const waHref = 'https://wa.me/' + ACTIVE.wa;
+    document.getElementById('wa-direct-btn').href = waHref;
+    document.getElementById('wa-fab').href = waHref;
+    document.getElementById('maps-btn').href = ACTIVE.mapsUrl;
+    if (ACTIVE.igUrl) {
+      const ig = document.getElementById('ig-btn');
+      ig.href = ACTIVE.igUrl;
+      ig.textContent = (ACTIVE.igHandle || 'Instagram') + ' ↗';
+      ig.style.display = 'inline-flex';
+    }
+
+    const I18N = {
+      fr: {
+        navFleet: 'Flotte', navBook: 'Calculateur', navContact: 'Agence & Maps', ctaBook: 'Réserver',
+        locPrefix: 'Agence basée à', heroKicker: 'Location Courte & Longue Durée',
+        heroTitle: 'Louez votre véhicule à ' + ACTIVE.city + ' en 2 minutes',
+        heroDesc: 'Véhicules récents, assurance incluse, livraison rapide à l’aéroport ou à votre hôtel, et confirmation immédiate sur WhatsApp sans commission.',
+        heroCta1: 'Calculer mon tarif', heroCta2: 'Voir la flotte',
+        hl1: 'Livraison Aéroport 24/7', hl2: 'Kilométrage illimité', hl3: '0% Commission',
+        heroBookBtn: 'Réserver', kpi1: 'Modèles disponibles', kpi2: 'Livraison Aéroport & Ville',
+        kpi3: 'Véhicules récents & assurés', kpi4: 'Frais d’intermédiaire',
+        fleetKicker: 'Parc Automobile', fleetTitle: 'Choisissez votre véhicule', catAll: 'Toutes',
+        calcKicker: 'Devis Instantané', calcTitle: 'Simulez vos dates & confirmez sur WhatsApp',
+        lblCar: 'Véhicule', lblStart: 'Date de départ', lblEnd: 'Date de retour', lblPlace: 'Lieu de livraison',
+        lblName: 'Nom complet *', lblPhone: 'WhatsApp / Téléphone *',
+        sumHeading: 'Récapitulatif', sumCar: 'Véhicule', sumRate: 'Tarif / jour', sumDays: 'Durée', sumPlace: 'Livraison', sumTotal: 'Total estimé',
+        errMsg: "Merci d'indiquer votre nom et numéro WhatsApp.", waBtn: 'Confirmer sur WhatsApp',
+        waReadyText: 'Message prêt ! Cliquez pour ouvrir WhatsApp :'
+      },
+      en: {
+        navFleet: 'Fleet', navBook: 'Calculator', navContact: 'Location & Maps', ctaBook: 'Book Now',
+        locPrefix: 'Agency in', heroKicker: 'Short & Long Term Car Rental',
+        heroTitle: 'Rent your car in ' + ACTIVE.city + ' in 2 minutes',
+        heroDesc: 'Modern fleet, full insurance, airport or hotel delivery, and instant WhatsApp confirmation with zero broker fees.',
+        heroCta1: 'Calculate Price', heroCta2: 'Browse Fleet',
+        hl1: '24/7 Airport Delivery', hl2: 'Unlimited Mileage', hl3: '0% Commission',
+        heroBookBtn: 'Book Now', kpi1: 'Available Models', kpi2: 'Airport & City Delivery',
+        kpi3: 'Insured Modern Fleet', kpi4: 'Middleman Fees',
+        fleetKicker: 'Car Fleet', fleetTitle: 'Pick your vehicle', catAll: 'All',
+        calcKicker: 'Instant Quote', calcTitle: 'Select your dates & book on WhatsApp',
+        lblCar: 'Vehicle', lblStart: 'Pickup Date', lblEnd: 'Return Date', lblPlace: 'Delivery Location',
+        lblName: 'Full Name *', lblPhone: 'WhatsApp / Phone *',
+        sumHeading: 'Quote Summary', sumCar: 'Vehicle', sumRate: 'Daily Rate', sumDays: 'Duration', sumPlace: 'Pickup', sumTotal: 'Estimated Total',
+        errMsg: 'Please enter your name and WhatsApp number.', waBtn: 'Confirm via WhatsApp',
+        waReadyText: 'Message ready! Click below to open WhatsApp:'
+      },
+      ar: {
+        navFleet: 'الأسطول', navBook: 'الحاسبة', navContact: 'الوكالة والخريطة', ctaBook: 'احجز الآن',
+        locPrefix: 'الوكالة في', heroKicker: 'كراء السيارات قصير وطويل الأمد',
+        heroTitle: 'اكترِ سيارتك في ' + ACTIVE.city + ' في دقيقتين',
+        heroDesc: 'سيارات حديثة ومؤمنة، توصيل سريع للمطار أو الفندق، وتأكيد فوري عبر واتساب بدون أي عمولة.',
+        heroCta1: 'احسب الثمن', heroCta2: 'شاهد السيارات',
+        hl1: 'توصيل للمطار 24/7', hl2: 'كيلومتراج غير محدود', hl3: '0% عمولة',
+        heroBookBtn: 'احجز الآن', kpi1: 'فئات متوفرة', kpi2: 'توصيل للمطار والمدينة',
+        kpi3: 'سيارات حديثة ومؤمنة', kpi4: 'رسوم وسطاء',
+        fleetKicker: 'أسطول السيارات', fleetTitle: 'اختر سيارتك', catAll: 'الكل',
+        calcKicker: 'تقدير فوري', calcTitle: 'اختر التواريخ وأكّد عبر واتساب',
+        lblCar: 'السيارة', lblStart: 'تاريخ الاستلام', lblEnd: 'تاريخ الإرجاع', lblPlace: 'مكان التسليم',
+        lblName: 'الاسم الكامل *', lblPhone: 'واتساب / الهاتف *',
+        sumHeading: 'ملخص الحجز', sumCar: 'السيارة', sumRate: 'السعر اليومي', sumDays: 'المدة', sumPlace: 'التسليم', sumTotal: 'المجموع التقديري',
+        errMsg: 'يرجى إدخال الاسم ورقم الواتساب.', waBtn: 'تأكيد عبر واتساب',
+        waReadyText: 'الرسالة جاهزة! اضغط لفتح واتساب:'
+      }
+    };
+
+    document.querySelector('[data-i18n="heroTitle"]').textContent = I18N.fr.heroTitle;
+    document.getElementById('yr').textContent = String(new Date().getFullYear());
+
+    const fleetGrid = document.getElementById('fleet-grid');
+    const carSelect = document.getElementById('car-select');
+    FLEET.forEach((car) => {
+      const card = document.createElement('article');
+      card.className = 'car-card';
+      card.setAttribute('data-cat', car.category);
+      card.innerHTML = `
+        <div class="car-photo"><img src="${car.img}" alt="${car.name}" referrerpolicy="no-referrer" /></div>
+        <div class="car-body">
+          <div class="car-meta"><strong>${car.category}</strong><span>·</span><span>${car.transmission}</span><span>·</span><span>${car.fuel}</span></div>
+          <h3 class="car-title">${car.name}</h3>
+          <div class="car-foot">
+            <span class="car-price tabular">${car.pricePerDay} MAD / j</span>
+            <button type="button" class="btn btn-primary pick-car" data-id="${car.id}">Choisir</button>
+          </div>
+        </div>
+      `;
+      fleetGrid.appendChild(card);
+
+      const opt = document.createElement('option');
+      opt.value = car.id;
+      opt.textContent = `${car.name} — ${car.pricePerDay} MAD / jour`;
+      carSelect.appendChild(opt);
+    });
+
+    document.querySelectorAll('.filter-tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-tab').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const cat = btn.getAttribute('data-cat');
+        document.querySelectorAll('.car-card').forEach((card) => {
+          card.classList.toggle('is-hidden', cat !== 'all' && card.getAttribute('data-cat') !== cat);
+        });
+      });
+    });
+
+    const dateStart = document.getElementById('date-start');
+    const dateEnd = document.getElementById('date-end');
+    const pickupPlace = document.getElementById('pickup-place');
+    const today = new Date();
+    const d1 = new Date(today.getTime() + 86400000);
+    const d2 = new Date(today.getTime() + 4 * 86400000);
+    dateStart.value = d1.toISOString().slice(0, 10);
+    dateEnd.value = d2.toISOString().slice(0, 10);
+
+    function calcDays() {
+      const a = new Date(dateStart.value);
+      const b = new Date(dateEnd.value);
+      const diff = Math.round((b.getTime() - a.getTime()) / 86400000);
+      return Number.isFinite(diff) && diff > 0 ? diff : 1;
+    }
+
+    function updateSummary() {
+      const car = FLEET.find((c) => c.id === carSelect.value) || FLEET[0];
+      const days = calcDays();
+      const total = car.pricePerDay * days;
+      document.getElementById('sum-car-name').textContent = car.name;
+      document.getElementById('sum-rate').textContent = car.pricePerDay + ' MAD';
+      document.getElementById('sum-days').textContent = days + (days > 1 ? ' jours' : ' jour');
+      document.getElementById('sum-place').textContent = pickupPlace.value;
+      document.getElementById('sum-total').textContent = total + ' MAD';
+    }
+
+    document.querySelectorAll('.pick-car').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        carSelect.value = btn.getAttribute('data-id');
+        updateSummary();
+        document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    [carSelect, dateStart, dateEnd, pickupPlace].forEach((el) => el.addEventListener('change', updateSummary));
+    updateSummary();
+
+    document.querySelectorAll('.lang-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const lang = btn.getAttribute('data-lang');
+        document.querySelectorAll('.lang-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+        const dict = I18N[lang];
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (dict[key]) el.textContent = dict[key];
+        });
+      });
+    });
+
+    document.getElementById('wa-submit').addEventListener('click', () => {
+      const name = document.getElementById('cust-name').value.trim();
+      const phone = document.getElementById('cust-phone').value.trim();
+      const err = document.getElementById('form-err');
+      if (!name || !phone) {
+        err.style.display = 'block';
+        return;
+      }
+      err.style.display = 'none';
+      const car = FLEET.find((c) => c.id === carSelect.value) || FLEET[0];
+      const days = calcDays();
+      const total = car.pricePerDay * days;
+      const msg = `Salam ${ACTIVE.name}, je souhaite réserver :\n- Véhicule : ${car.name}\n- Du ${dateStart.value} au ${dateEnd.value} (${days} j)\n- Livraison : ${pickupPlace.value}\n- Nom : ${name}\n- Tél : ${phone}\n- Total estimé : ${total} MAD`;
+      const waUrl = `https://wa.me/${ACTIVE.wa}?text=${encodeURIComponent(msg)}`;
+      const link = document.getElementById('wa-ready-link');
+      link.href = waUrl;
+      document.getElementById('wa-ready-box').classList.add('visible');
+      link.click();
+    });
+  </script>
+</body>
+</html>
